@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ćwiczenia praktyczne — Nowoczesny Marketing z AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0c0f0d;
+  --paper:#f7f5f0;
+  --card:#ffffff;
+  --orange:#ff7e00;
+  --orange-soft:#fff1e2;
+  --green:#144525;
+  --green-soft:#e9f1ec;
+  --line:#e6e2d8;
+  --text:#1c211e;
+  --muted:#6f766f;
+  --done:#1d7a43;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--text);
+  font-family:'Figtree',system-ui,sans-serif;
+  font-size:16px;
+  line-height:1.65;
+}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* ====== HEADER ====== */
+.top{
+  background:var(--ink);
+  color:#fff;
+  padding:18px 24px;
+}
+.top__inner{
+  max-width:980px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+.top__logo{height:52px;display:block}
+.top__right{text-align:right}
+.top__title{
+  font-family:'Archivo',sans-serif;font-weight:800;font-size:18px;letter-spacing:.4px;
+  text-transform:uppercase;color:#fff;line-height:1.25;
+}
+.top__sub{font-size:12.5px;color:#b9beb6;margin-top:2px}
+.top__sub b{color:var(--orange);font-weight:600}
+
+/* ====== PROGRESS (sticky) ====== */
+.energy{
+  position:sticky;top:0;z-index:50;
+  background:rgba(247,245,240,.94);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+  padding:10px 24px;
+}
+.energy__inner{max-width:980px;margin:0 auto}
+.energy__row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.energy__label{
+  font-family:'Archivo',sans-serif;font-weight:700;font-size:12px;
+  letter-spacing:2px;text-transform:uppercase;color:var(--green);
+}
+.energy__count{font-size:13px;color:var(--muted);font-weight:600}
+.energy__count b{color:var(--orange);font-size:15px}
+.bar{
+  margin-top:7px;height:14px;border-radius:99px;
+  background:#e9e5da;overflow:hidden;position:relative;
+}
+.bar__fill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,var(--green) 0%,var(--orange) 60%,#ffb25e 100%);
+  border-radius:99px;
+  transition:width .5s cubic-bezier(.22,1,.36,1);
+  position:relative;
+}
+.bar__fill::after{
+  content:"";position:absolute;right:0;top:0;bottom:0;width:18px;
+  background:radial-gradient(circle at 70% 50%, rgba(255,255,255,.85), transparent 70%);
+}
+.bar--full .bar__fill{animation:glow 1.6s ease-in-out infinite alternate}
+@keyframes glow{from{filter:saturate(1)}to{filter:saturate(1.5) brightness(1.08)}}
+.energy__done{
+  display:none;margin-top:6px;font-weight:700;color:var(--done);font-size:14px;
+}
+.energy--complete .energy__done{display:block}
+
+/* ====== LAYOUT ====== */
+.wrap{max-width:980px;margin:0 auto;padding:30px 24px 70px}
+
+/* intro */
+.intro{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:22px 26px;margin-bottom:26px;
+  border-left:5px solid var(--orange);
+}
+.intro h1{
+  font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(22px,3.4vw,30px);
+  line-height:1.15;letter-spacing:.2px;color:var(--ink);
+}
+.intro p{margin-top:10px;color:#3c443e;max-width:62ch}
+.intro__how{
+  margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);
+  font-size:14.5px;color:var(--muted);
+}
+.intro__how b{color:var(--green)}
+
+/* tabs */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.tab{
+  flex:1;min-width:200px;text-align:left;cursor:pointer;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:12px 16px;font-family:'Figtree',sans-serif;
+  transition:border-color .15s, transform .15s;
+}
+.tab:hover{border-color:#c9c4b6}
+.tab__day{
+  font-family:'Archivo',sans-serif;font-weight:700;font-size:11px;
+  letter-spacing:2px;text-transform:uppercase;color:var(--muted);
+  display:flex;align-items:center;gap:6px;
+}
+.tab__name{font-weight:700;font-size:15.5px;color:var(--ink);margin-top:2px}
+.tab__topics{font-size:12.5px;color:var(--muted);margin-top:1px}
+.tab.is-active{border:2px solid var(--orange);background:var(--orange-soft)}
+.tab.is-active .tab__day{color:var(--orange)}
+.tab.is-locked{opacity:.62}
+.tab.is-locked .tab__day::before{content:"🔒"}
+
+.panel{display:none}
+.panel.is-active{display:block}
+.panel--locked{
+  background:var(--card);border:1px dashed #cfcaba;border-radius:14px;
+  padding:40px 26px;text-align:center;color:var(--muted);
+}
+.panel--locked b{color:var(--green)}
+
+/* ====== EXERCISE CARD ====== */
+.cw{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  margin-bottom:26px;overflow:hidden;
+  transition:border-color .25s;
+}
+.cw.is-done{border-color:var(--done)}
+.cw__head{
+  padding:20px 26px 14px;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
+}
+.cw__meta{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  font-family:'Archivo',sans-serif;font-weight:700;font-size:11px;
+  letter-spacing:2px;text-transform:uppercase;
+}
+.cw__num{color:var(--orange)}
+.cw__mod{
+  background:var(--green);color:#fff;padding:3px 9px;border-radius:4px;letter-spacing:1.5px;
+}
+.cw__time{color:var(--muted);letter-spacing:1px}
+.cw__badge{
+  display:none;font-family:'Archivo',sans-serif;font-weight:700;font-size:11px;
+  letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:var(--done);
+  padding:4px 10px;border-radius:99px;white-space:nowrap;
+}
+.cw.is-done .cw__badge{display:inline-block}
+.cw__title{
+  font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(19px,2.6vw,24px);
+  color:var(--ink);line-height:1.2;padding:4px 26px 0;
+}
+.cw__goal{
+  margin:10px 26px 0;padding:10px 14px;border-radius:8px;
+  background:var(--green-soft);color:#143b22;font-size:14.5px;
+}
+.cw__goal b{font-weight:700}
+.cw__body{padding:18px 26px 24px}
+
+.sec{
+  font-family:'Archivo',sans-serif;font-weight:700;font-size:12px;
+  letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);
+  margin:18px 0 10px;display:flex;align-items:center;gap:10px;
+}
+.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* steps */
+.step{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:9px 12px;border-radius:8px;cursor:pointer;
+  transition:background .15s;
+}
+.step:hover{background:#faf8f3}
+.step input{
+  appearance:none;-webkit-appearance:none;flex:0 0 auto;
+  width:22px;height:22px;margin-top:2px;cursor:pointer;
+  border:2px solid #b9b3a3;border-radius:6px;background:#fff;
+  display:grid;place-content:center;
+  transition:border-color .15s, background .15s;
+}
+.step input::before{
+  content:"";width:11px;height:11px;
+  clip-path:polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  background:#fff;transform:scale(0);transition:transform .15s;
+}
+.step input:checked{background:var(--orange);border-color:var(--orange)}
+.step input:checked::before{transform:scale(1)}
+.step span{font-size:15px}
+.step input:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:#c9c4b6}
+
+/* prompt blocks */
+.prompt{margin:12px 0;border-radius:10px;overflow:hidden;border:1px solid #23282488}
+.prompt__bar{
+  background:#171b18;color:#9aa39a;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:8px 14px;font-size:12px;letter-spacing:1px;text-transform:uppercase;
+  font-family:'Archivo',sans-serif;font-weight:700;
+}
+.prompt__copy{
+  font-family:'Figtree',sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.3px;
+  background:var(--orange);color:#1a1206;border:none;border-radius:6px;
+  padding:6px 14px;cursor:pointer;text-transform:none;
+  transition:transform .12s, background .15s;
+}
+.prompt__copy:hover{background:#ff9226}
+.prompt__copy:active{transform:scale(.96)}
+.prompt__copy.is-copied{background:var(--done);color:#fff}
+.prompt pre{
+  background:var(--ink);color:#e8ece7;
+  font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;
+  padding:16px 18px;white-space:pre-wrap;word-break:break-word;
+}
+.prompt pre b{color:#ffb25e;font-weight:500}
+
+/* data table */
+.tbl-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:12px 0}
+table.dane{border-collapse:collapse;width:100%;font-size:13.5px;min-width:680px}
+.dane th{
+  background:var(--green);color:#fff;text-align:left;
+  font-family:'Archivo',sans-serif;font-weight:700;font-size:11px;
+  letter-spacing:1px;text-transform:uppercase;padding:9px 12px;white-space:nowrap;
+}
+.dane td{padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.dane tr:last-child td{border-bottom:none}
+.dane tr:nth-child(even) td{background:#fbfaf6}
+.dane td:first-child{font-weight:600}
+
+/* notes */
+.notes textarea{
+  width:100%;min-height:110px;resize:vertical;
+  border:1px solid var(--line);border-radius:10px;background:#fcfbf7;
+  padding:12px 14px;font-family:'Figtree',sans-serif;font-size:14.5px;color:var(--text);
+}
+.notes textarea:focus{border-color:var(--orange);outline:none;box-shadow:0 0 0 3px #ff7e0022}
+.notes__hint{font-size:12px;color:var(--muted);margin-top:4px}
+.notes__hint .saved{color:var(--done);font-weight:600;opacity:0;transition:opacity .3s}
+.notes__hint .saved.show{opacity:1}
+
+/* tools grid (ćw. 4) */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0 4px}
+.tools__cat{
+  border:1px solid var(--line);border-radius:8px;padding:8px 11px;background:#fcfbf7;font-size:13px;
+}
+.tools__cat b{display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);font-family:'Archivo',sans-serif}
+
+/* footer actions */
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{
+  font-family:'Figtree',sans-serif;font-weight:700;font-size:14px;
+  border:none;border-radius:10px;padding:12px 20px;cursor:pointer;
+  transition:transform .12s, background .15s;
+}
+.btn:active{transform:scale(.97)}
+.btn--primary{background:var(--ink);color:#fff}
+.btn--primary:hover{background:#23292515; background:#252b27}
+.btn--ghost{background:transparent;border:2px solid var(--ink);color:var(--ink)}
+.btn--ghost:hover{background:#0c0f0d0d}
+
+footer{
+  background:var(--ink);color:#9aa39a;margin-top:30px;
+  padding:26px 24px;font-size:13px;
+}
+.foot__inner{max-width:980px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.foot__inner b{color:#fff;font-weight:600}
+.foot__inner .o{color:var(--orange)}
+
+@media (max-width:640px){
+  .top__inner{justify-content:center;text-align:center}
+  .top__right{text-align:center}
+  .cw__head{flex-direction:column}
+  .cw__title,.cw__goal{padding-left:20px;padding-right:20px}
+  .cw__goal{margin-left:20px;margin-right:20px}
+  .cw__body,.cw__head{padding-left:20px;padding-right:20px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top__inner">
+    <img class="top__logo" src="data:image/jpeg;base64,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" alt="Energia dla Biznesu — logo">
+    <div class="top__right">
+      <div class="top__title">Nowoczesny Marketing z AI</div>
+      <div class="top__sub">Ćwiczenia praktyczne · <b>12–14 czerwca 2026</b> · szkolenie online</div>
+    </div>
+  </div>
+</header>
+
+<div class="energy" id="energy">
+  <div class="energy__inner">
+    <div class="energy__row">
+      <span class="energy__label">⚡ Energia dnia</span>
+      <span class="energy__count"><b id="pct">0%</b> · <span id="doneCount">0</span>/<span id="totalCount">0</span> kroków</span>
+    </div>
+    <div class="bar" id="barWrap"><div class="bar__fill" id="barFill"></div></div>
+    <div class="energy__done">🔥 100% — wszystkie ćwiczenia zaliczone. Świetna robota!</div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="intro">
+    <h1>Pracujesz na swoim biznesie.<br>AI pracuje dla Ciebie.</h1>
+    <p>Na tej stronie znajdziesz wszystkie ćwiczenia z dzisiejszych zajęć: kroki do odhaczenia, gotowe prompty do skopiowania i miejsce na Twoje notatki. Wszystko, co tu wpiszesz, zostaje w Twojej przeglądarce.</p>
+    <div class="intro__how"><b>Jak pracujemy:</b> trener pokazuje → Ty robisz na swoim przykładzie → omawiamy wynik. Odhaczaj kroki na bieżąco — pasek energii u góry pokaże Twój postęp.</div>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Dni szkolenia">
+    <button class="tab is-active" role="tab" aria-selected="true" data-panel="p1">
+      <span class="tab__day">Piątek · aktywne</span>
+      <span class="tab__name">Strategia i system</span>
+      <span class="tab__topics">Lejek · Analityka · Treści seryjne · Stack AI</span>
+    </button>
+    <button class="tab is-locked" role="tab" aria-selected="false" data-panel="p2">
+      <span class="tab__day"> Sobota</span>
+      <span class="tab__name">Marka i content</span>
+      <span class="tab__topics">UVP · Treści · Wideo · Grafika</span>
+    </button>
+    <button class="tab is-locked" role="tab" aria-selected="false" data-panel="p3">
+      <span class="tab__day"> Niedziela</span>
+      <span class="tab__name">Reklama i konwersja</span>
+      <span class="tab__topics">Meta Ads · Google Ads · Landing · Automatyzacja</span>
+    </button>
+  </div>
+
+  <!-- ============ PANEL: PIĄTEK (Moduły 9–12) ============ -->
+  <div class="panel is-active" id="p1">
+
+    <!-- ĆWICZENIE 1 -->
+    <article class="cw" data-cw="1">
+      <div class="cw__head">
+        <div class="cw__meta">
+          <span class="cw__num">Ćwiczenie 1</span>
+          <span class="cw__mod">Moduł 9</span>
+          <span class="cw__time">~30 min</span>
+        </div>
+        <span class="cw__badge">✓ Ukończone</span>
+      </div>
+      <h2 class="cw__title">Twój lejek sprzedażowy z AI</h2>
+      <p class="cw__goal"><b>Cel:</b> wychodzisz z gotowym szkicem własnego lejka w 4 etapach i jednym konkretnym pomysłem na lead magnet.</p>
+      <div class="cw__body">
+
+        <div class="sec">Kroki</div>
+        <label class="step"><input type="checkbox" data-step><span>Skopiuj <b>Prompt 1</b>, uzupełnij nawiasy kwadratowe opisem swojego biznesu i wklej do Claude lub ChatGPT.</span></label>
+        <label class="step"><input type="checkbox" data-step><span>Przeczytaj zaproponowany lejek. Dopytaj AI o etap, który budzi najwięcej wątpliwości.</span></label>
+        <label class="step"><input type="checkbox" data-step><span>Z trzech pomysłów na lead magnet wybierz jeden i rozwiń go <b>Promptem 2</b>.</span></label>
+        <label class="step"><input type="checkbox" data-step><span>Zapisz finalny lejek (4 etapy + lead magnet) w notatkach poniżej.</span></label>
+
+        <div class="sec">Prompty</div>
+        <div class="prompt">
+          <div class="prompt__bar"><span>Prompt 1 · projekt lejka</span><button class="prompt__copy" data-copy>Kopiuj</button></div>
+          <pre>Jesteś strategiem marketingowym. Prowadzę następujący biznes: <b>[CO SPRZEDAJESZ, KOMU I W JAKIEJ CENIE]</b>.
+
+Zaprojektuj dla mnie lejek sprzedażowy w 4 etapach: świadomość, zainteresowanie, rozważanie, decyzja. Dla każdego etapu podaj: cel etapu, 2 konkretne działania lub treści oraz narzędzie, w którym je wykonam.
+
+Na końcu zaproponuj 3 pomysły na lead magnet dopasowane do mojego klienta. Odpowiedz zwięźle, w formie tabeli.</pre>
+        </div>
+        <div class="prompt">
+          <div class="prompt__bar"><span>Prompt 2 · lead magnet</span><button class="prompt__copy" data-copy>Kopiuj</button></div>
+          <pre>Wybieram lead magnet nr <b>[NUMER]</b>. Rozpisz go szczegółowo: tytuł, 5 punktów zawartości, sposób dostarczenia (PDF / e-mail / wideo) oraz jedno zdanie zachęty, które umieszczę na stronie zapisu.</pre>
+        </div>
+
+        <div class="sec">Twoje notatki</div>
+        <div class="notes">
+          <textarea data-notes placeholder="Mój lejek: etap 1… etap 2… Lead magnet: …"></textarea>
+          <div class="notes__hint">Zapisuje się automatycznie. <span class="saved">✓ zapisano</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ĆWICZENIE 2 -->
+    <article class="cw" data-cw="2">
+      <div class="cw__head">
+        <div class="cw__meta">
+          <span class="cw__num">Ćwiczenie 2</span>
+          <span class="cw__mod">Moduł 10</span>
+          <span class="cw__time">~40 min</span>
+        </div>
+        <span class="cw__badge">✓ Ukończone</span>
+      </div>
+      <h2 class="cw__title">Analityka: podejmij decyzję na danych</h2>
+      <p class="cw__goal"><b>Cel:</b> na podstawie wyników 5 kampanii decydujesz, co wyłączyć, a co skalować — i piszesz raport w 5 zdaniach.</p>
+      <div class="cw__body">
+
+        <div class="sec">Dane kampanii (ostatnie 30 dni · budżet 5 200 zł)</div>
+        <div class="tbl-scroll">
+          <table class="dane">
+            <thead><tr><th>Kampania</th><th>Platforma</th><th>Wydatki</th><th>Wyświetlenia</th><th>Kliknięcia</th><th>CTR</th><th>CPC</th><th>Leady</th><th>CPL</th><th>Sprzedaże</th><th>Przychód</th><th>ROAS</th></tr></thead>
+            <tbody>
+              <tr><td>Zasięg-Wideo</td><td>Meta</td><td>1 200 zł</td><td>400 000</td><td>2 800</td><td>0,70%</td><td>0,43 zł</td><td>25</td><td>48,00 zł</td><td>2</td><td>1 200 zł</td><td>1,0</td></tr>
+              <tr><td>Konwersje-Katalog</td><td>Meta</td><td>1 500 zł</td><td>120 000</td><td>2 160</td><td>1,80%</td><td>0,69 zł</td><td>60</td><td>25,00 zł</td><td>9</td><td>6 300 zł</td><td>4,2</td></tr>
+              <tr><td>Search-Marka</td><td>Google</td><td>600 zł</td><td>15 000</td><td>900</td><td>6,00%</td><td>0,67 zł</td><td>45</td><td>13,33 zł</td><td>8</td><td>4 800 zł</td><td>8,0</td></tr>
+              <tr><td>Search-Ogólne</td><td>Google</td><td>1 400 zł</td><td>70 000</td><td>1 750</td><td>2,50%</td><td>0,80 zł</td><td>28</td><td>50,00 zł</td><td>2</td><td>1 100 zł</td><td>0,79</td></tr>
+              <tr><td>Remarketing</td><td>Meta</td><td>500 zł</td><td>60 000</td><td>1 500</td><td>2,50%</td><td>0,33 zł</td><td>35</td><td>14,29 zł</td><td>6</td><td>3 900 zł</td><td>7,8</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="actions"><button class="btn btn--ghost" id="copyData">📋 Kopiuj dane do wklejenia w AI</button></div>
+        <pre id="daneTxt" hidden>Wyniki 5 kampanii z ostatnich 30 dni (budżet łączny 5200 zł):
+
+Kampania | Platforma | Wydatki | Wyświetlenia | Kliknięcia | CTR | CPC | Leady | CPL | Sprzedaże | Przychód | ROAS
+Zasięg-Wideo | Meta | 1200 zł | 400000 | 2800 | 0,70% | 0,43 zł | 25 | 48,00 zł | 2 | 1200 zł | 1,0
+Konwersje-Katalog | Meta | 1500 zł | 120000 | 2160 | 1,80% | 0,69 zł | 60 | 25,00 zł | 9 | 6300 zł | 4,2
+Search-Marka | Google | 600 zł | 15000 | 900 | 6,00% | 0,67 zł | 45 | 13,33 zł | 8 | 4800 zł | 8,0
+Search-Ogólne | Google | 1400 zł | 70000 | 1750 | 2,50% | 0,80 zł | 28 | 50,00 zł | 2 | 1100 zł | 0,79
+Remarketing | Meta | 500 zł | 60000 | 1500 | 2,50% | 0,33 zł | 35 | 14,29 zł | 6 | 3900 zł | 7,8</pre>
+
+        <div class="sec">Kroki</div>
+        <label class="step"><input type="checkbox" data-step><span>Skopiuj dane przyciskiem powyżej, wklej do AI razem z <b>Promptem 1</b>.</span></label>
+        <label class="step"><input type="checkbox" data-step><span>Odpowiedz sam(a), zanim przeczytasz analizę AI: którą kampanię wyłączasz, którą skalujesz?</span></label>
+        <label class="step"><input type="checkbox" data-step><span>Porównaj swoją intuicję z analizą AI. Sprawdź <b>Promptem 2</b> hipotezy dla najsłabszej kampanii.</span></label>
+        <label class="step"><input type="checkbox" data-step><span>Napisz raport menedżerski w 5 zdaniach w notatkach poniżej.</span></label>
+
+        <div class="sec">Prompty</div>
+        <div class="prompt">
+          <div class="prompt__bar"><span>Prompt 1 · analiza wyników</span><button class="prompt__copy" data-copy>Kopiuj</button></div>
+          <pre>Jesteś analitykiem marketingowym. Oto wyniki 5 kampanii z ostatnich 30 dni:
+
+<b>[WKLEJ TU SKOPIOWANE DANE]</b>
+
+Przeanalizuj je: 1) wskaż kampanię do wyłączenia i kampanię do skalowania — uzasadnij na liczbach, 2) wyjaśnij, dlaczego wysoki CTR nie zawsze oznacza dobrą kampanię, 3) zaproponuj nowy podział budżetu 5200 zł na kolejny miesiąc w formie tabeli.</pre>
+        </div>
+        <div class="prompt">
+          <div class="prompt__bar"><span>Prompt 2 · hipotezy</span><button class="prompt__copy" data-copy>Kopiuj</button></div>
+          <pre>Podaj 3 możliwe przyczyny słabego ROAS kampanii Search-Ogólne oraz po jednym sposobie, jak zweryfikować każdą z tych hipotez w panelu reklamowym.</pre>
+        </div>
+
+        <div class="sec">Twoje notatki — raport w 5 zdaniach</div>
+        <div class="notes">
+          <textarea data-notes placeholder="1. Najlepszy wynik osiągnęła kampania… 2. Rekomenduję wyłączyć…"></textarea>
+          <div class="notes__hint">Zapisuje się automatycznie. <span class="saved">✓ zapisano</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ĆWICZENIE 3 -->
+    <article class="cw" data-cw="3">
+      <div class="cw__head">
+        <div class="cw__meta">
+          <span class="cw__num">Ćwiczenie 3</span>
+          <span class="cw__mod">Moduł 11</span>
+          <span class="cw__time">~45 min</span>
+        </div>
+        <span class="cw__badge">✓ Ukończone</span>
+      </div>
+      <h2 class="cw__title">Repurposing: z 1 tematu — 5 formatów</h2>
+      <p class="cw__goal"><b>Cel:</b> jeden temat zamieniasz w 5 gotowych treści na różne platformy, w tym karuzelę wygenerowaną w Gamma.</p>
+      <div class="cw__body">
+
+        <div class="sec">Kroki</div>
+        <label class="step"><input type="checkbox" data-step><span>Wybierz jeden temat, na którym naprawdę się znasz — np. najczęstszy problem Twojego klienta.</span></label>
+        <label class="step"><input type="checkbox" data-step><span>Uzupełnij i wyślij <b>Prompt 1</b> — otrzymasz 5 formatów jednocześnie.</span></label>
+        <label class="step"><input type="checkbox" data-step><span>Konspekt karuzeli wklej do <b>gamma.app</b> → „Create new → Paste in text" i wygeneruj 6–8 slajdów.</span></label>
+        <label class="step"><input type="checkbox" data-step><span>Najlepszy format dopracuj <b>Promptem 2</b> (3 wersje hooka).</span></label>
+        <label class="step"><input type="checkbox" data-step><span>Wklej 2 ulubione gotowe treści do notatek poniżej.</span></label>
+
+        <div class="sec">Prompty</div>
+        <div class="prompt">
+          <div class="prompt__bar"><span>Prompt 1 · 5 formatów z 1 tematu</span><button class="prompt__copy" data-copy>Kopiuj</button></div>
+          <pre>Jesteś moim asystentem contentowym. Temat: <b>[TWÓJ TEMAT]</b>. Mój odbiorca: <b>[KTO TO JEST]</b>. Mój cel: <b>[NP. ZAPISY NA KONSULTACJĘ]</b>.
+
+Przygotuj z tego tematu 5 formatów:
+1) post na LinkedIn (do 1200 znaków, bez hashtagów),
+2) post na Facebooka zakończony pytaniem do dyskusji,
+3) skrypt wideo Reels na 30 sekund (hook – treść – CTA),
+4) krótki newsletter (temat wiadomości + ok. 150 słów),
+5) konspekt karuzeli na 7 slajdów (tytuł slajdu + 1 zdanie na slajd).
+
+Zachowaj mój ton: <b>[NP. KONKRETNY, BEZ LANIA WODY]</b>.</pre>
+        </div>
+        <div class="prompt">
+          <div class="prompt__bar"><span>Prompt 2 · dopracowanie hooka</span><button class="prompt__copy" data-copy>Kopiuj</button></div>
+          <pre>Format nr <b>[NUMER]</b> podoba mi się najbardziej. Napisz 3 alternatywne wersje pierwszego zdania (hooka) — jedną zaskakującą, jedną z liczbą, jedną z pytaniem. Wskaż, którą wybierasz i dlaczego.</pre>
+        </div>
+
+        <div class="sec">Twoje notatki — 2 najlepsze treści</div>
+        <div class="notes">
+          <textarea data-notes placeholder="Treść 1: … Treść 2: …"></textarea>
+          <div class="notes__hint">Zapisuje się automatycznie. <span class="saved">✓ zapisano</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ĆWICZENIE 4 -->
+    <article class="cw" data-cw="4">
+      <div class="cw__head">
+        <div class="cw__meta">
+          <span class="cw__num">Ćwiczenie 4</span>
+          <span class="cw__mod">Moduł 12</span>
+          <span class="cw__time">~40 min</span>
+        </div>
+        <span class="cw__badge">✓ Ukończone</span>
+      </div>
+      <h2 class="cw__title">Twój stack AI + biblioteka promptów</h2>
+      <p class="cw__goal"><b>Cel:</b> wybierasz swój zestaw narzędzi, generujesz bibliotekę 12 promptów pod swój biznes i plan wdrożenia na 30 dni.</p>
+      <div class="cw__body">
+
+        <div class="sec">Kategorie do wyboru — po 1 narzędziu na start</div>
+        <div class="tools">
+          <div class="tools__cat"><b>Treści</b>Claude · ChatGPT · Gemini</div>
+          <div class="tools__cat"><b>Grafika</b>Canva · Nano Banana · GPT Image</div>
+          <div class="tools__cat"><b>Wideo</b>VEED.IO · Flow</div>
+          <div class="tools__cat"><b>Prezentacje</b>Gamma · Canva</div>
+          <div class="tools__cat"><b>Strony</b>Lovable · WordPress</div>
+          <div class="tools__cat"><b>Automatyzacja</b>Make.com · Zapier · MailerLite</div>
+        </div>
+
+        <div class="sec">Kroki</div>
+        <label class="step"><input type="checkbox" data-step><span>Wpisz w notatkach swój stack: po jednym narzędziu z każdej kategorii powyżej.</span></label>
+        <label class="step"><input type="checkbox" data-step><span>Wygeneruj bibliotekę 12 promptów <b>Promptem 1</b> — w tym samym czacie, w którym AI zna już Twój biznes.</span></label>
+        <label class="step"><input type="checkbox" data-step><span>Przetestuj 2 prompty z biblioteki na żywo. Popraw te, które dały słaby wynik.</span></label>
+        <label class="step"><input type="checkbox" data-step><span>Wygeneruj plan 30 dni <b>Promptem 2</b> i wklej go do notatek.</span></label>
+
+        <div class="sec">Prompty</div>
+        <div class="prompt">
+          <div class="prompt__bar"><span>Prompt 1 · biblioteka 12 promptów</span><button class="prompt__copy" data-copy>Kopiuj</button></div>
+          <pre>Na podstawie naszej rozmowy o moim biznesie przygotuj bibliotekę 12 promptów, których będę używać co tydzień. Podziel je na kategorie: treści social media (4), e-mail (2), reklama (3), analityka (2), strategia (1).
+
+Każdy prompt zapisz w pełnej wersji, gotowej do wklejenia, z miejscami do uzupełnienia w nawiasach kwadratowych.</pre>
+        </div>
+        <div class="prompt">
+          <div class="prompt__bar"><span>Prompt 2 · plan na 30 dni</span><button class="prompt__copy" data-copy>Kopiuj</button></div>
+          <pre>Ułóż mój plan wdrożenia AI w marketingu na 30 dni: 4 tygodnie, po 3 konkretne zadania tygodniowo, każde do wykonania w maksymalnie 60 minut. Uwzględnij mój stack narzędzi: <b>[TWÓJ STACK]</b>.
+
+Format: tabela tydzień – zadanie – narzędzie – oczekiwany efekt.</pre>
+        </div>
+
+        <div class="sec">Twoje notatki — stack + plan 30 dni</div>
+        <div class="notes">
+          <textarea data-notes placeholder="Mój stack: treści — …, grafika — …  Plan 30 dni: tydzień 1 — …"></textarea>
+          <div class="notes__hint">Zapisuje się automatycznie. <span class="saved">✓ zapisano</span></div>
+        </div>
+      </div>
+    </article>
+
+    <div class="actions" style="margin-top:6px">
+      <button class="btn btn--primary" id="downloadNotes">⬇️ Pobierz moje notatki (.txt)</button>
+      <button class="btn btn--ghost" id="resetDay">Wyczyść postęp dnia</button>
+    </div>
+  </div>
+
+  <!-- ============ PANELE ZABLOKOWANE ============ -->
+  <div class="panel" id="p2">
+    <div class="panel--locked">
+      <p style="font-size:34px">🔒</p>
+      <p style="margin-top:8px"><b>Sobota — Marka i content.</b><br>Ćwiczenia z modułów 1–4 pojawią się tutaj w dniu zajęć.</p>
+    </div>
+  </div>
+  <div class="panel" id="p3">
+    <div class="panel--locked">
+      <p style="font-size:34px">🔒</p>
+      <p style="margin-top:8px"><b>Niedziela — Reklama i konwersja.</b><br>Ćwiczenia z modułów 5–8 pojawią się tutaj w dniu zajęć.</p>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="foot__inner">
+    <span><b>Energia dla Biznesu</b> · Nowoczesny marketing z wykorzystaniem AI</span>
+    <span>Prowadzący: <b>Matsvei Dzmitryieu</b> · <span class="o">⚡</span> 2026</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- safe storage (działa na GitHub Pages; w podglądzie bez zapisu) ---------- */
+  var mem = {};
+  var store = {
+    get: function(k){ try { return window.localStorage.getItem(k); } catch(e){ return (k in mem) ? mem[k] : null; } },
+    set: function(k,v){ try { window.localStorage.setItem(k,v); } catch(e){ mem[k]=v; } },
+    del: function(k){ try { window.localStorage.removeItem(k); } catch(e){ delete mem[k]; } }
+  };
+  var PFX = "edb-d1-";
+
+  /* ---------- tabs ---------- */
+  var tabs = document.querySelectorAll(".tab");
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      tabs.forEach(function(t){ t.classList.remove("is-active"); t.setAttribute("aria-selected","false"); });
+      document.querySelectorAll(".panel").forEach(function(p){ p.classList.remove("is-active"); });
+      tab.classList.add("is-active");
+      tab.setAttribute("aria-selected","true");
+      document.getElementById(tab.dataset.panel).classList.add("is-active");
+    });
+  });
+
+  /* ---------- steps + progress ---------- */
+  var steps = Array.prototype.slice.call(document.querySelectorAll("[data-step]"));
+  var totalEl = document.getElementById("totalCount");
+  var doneEl  = document.getElementById("doneCount");
+  var pctEl   = document.getElementById("pct");
+  var fill    = document.getElementById("barFill");
+  var barWrap = document.getElementById("barWrap");
+  var energy  = document.getElementById("energy");
+  totalEl.textContent = steps.length;
+
+  function refresh(){
+    var done = steps.filter(function(s){ return s.checked; }).length;
+    var pct = steps.length ? Math.round(done/steps.length*100) : 0;
+    doneEl.textContent = done;
+    pctEl.textContent = pct + "%";
+    fill.style.width = pct + "%";
+    barWrap.classList.toggle("bar--full", pct === 100);
+    energy.classList.toggle("energy--complete", pct === 100);
+    document.querySelectorAll(".cw").forEach(function(cw){
+      var s = cw.querySelectorAll("[data-step]");
+      var all = s.length > 0;
+      s.forEach(function(x){ if(!x.checked) all = false; });
+      cw.classList.toggle("is-done", all);
+    });
+  }
+
+  steps.forEach(function(s, i){
+    if (store.get(PFX + "step" + i) === "1") s.checked = true;
+    s.addEventListener("change", function(){
+      store.set(PFX + "step" + i, s.checked ? "1" : "0");
+      refresh();
+    });
+  });
+
+  /* ---------- notes autosave ---------- */
+  var notes = Array.prototype.slice.call(document.querySelectorAll("[data-notes]"));
+  notes.forEach(function(n, i){
+    var saved = store.get(PFX + "notes" + i);
+    if (saved) n.value = saved;
+    var badge = n.parentElement.querySelector(".saved");
+    var t = null;
+    n.addEventListener("input", function(){
+      store.set(PFX + "notes" + i, n.value);
+      if (badge){
+        badge.classList.add("show");
+        clearTimeout(t);
+        t = setTimeout(function(){ badge.classList.remove("show"); }, 1200);
+      }
+    });
+  });
+
+  /* ---------- copy buttons ---------- */
+  function copyText(text, btn){
+    function ok(){
+      var old = btn.textContent;
+      btn.textContent = "✓ Skopiowano";
+      btn.classList.add("is-copied");
+      setTimeout(function(){ btn.textContent = old; btn.classList.remove("is-copied"); }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(ok, function(){ legacy(); });
+    } else { legacy(); }
+    function legacy(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); ok(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+  }
+  document.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var pre = btn.closest(".prompt").querySelector("pre");
+      copyText(pre.textContent.trim(), btn);
+    });
+  });
+  var copyData = document.getElementById("copyData");
+  if (copyData){
+    copyData.addEventListener("click", function(){
+      copyText(document.getElementById("daneTxt").textContent.trim(), copyData);
+    });
+  }
+
+  /* ---------- download notes ---------- */
+  var dl = document.getElementById("downloadNotes");
+  if (dl){
+    dl.addEventListener("click", function(){
+      var titles = ["Ćwiczenie 1 — Lejek sprzedażowy","Ćwiczenie 2 — Analityka (raport)","Ćwiczenie 3 — Repurposing (treści)","Ćwiczenie 4 — Stack AI + plan 30 dni"];
+      var out = "NOWOCZESNY MARKETING Z AI — moje notatki (dzień 1)\nEnergia dla Biznesu · " + new Date().toLocaleDateString("pl-PL") + "\n\n";
+      notes.forEach(function(n, i){
+        out += "=== " + (titles[i] || ("Notatki " + (i+1))) + " ===\n" + (n.value.trim() || "(pusto)") + "\n\n";
+      });
+      var blob = new Blob([out], { type: "text/plain;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "notatki-marketing-ai-dzien1.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(a.href);
+    });
+  }
+
+  /* ---------- reset ---------- */
+  var reset = document.getElementById("resetDay");
+  if (reset){
+    reset.addEventListener("click", function(){
+      if (!window.confirm("Wyczyścić wszystkie odhaczone kroki i notatki z tego dnia?")) return;
+      steps.forEach(function(s, i){ s.checked = false; store.del(PFX + "step" + i); });
+      notes.forEach(function(n, i){ n.value = ""; store.del(PFX + "notes" + i); });
+      refresh();
+    });
+  }
+
+  refresh();
+})();
+</script>
+</body>
+</html>
